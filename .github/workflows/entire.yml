@@ -1,0 +1,11 @@
+name: Entire session logs
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  links:
+    uses: QuantumSavory/.github/.github/workflows/entire.yml@f5d27e87d06c855ba0913807a939281d503d7c8b
