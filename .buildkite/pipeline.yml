@@ -12,11 +12,6 @@ steps:
           version: "1"
       - JuliaCI/julia-test#v1:
       - JuliaCI/julia-coverage#v1: ~
-    # Keep the runner's ROCm libraries out of AMDGPU.jl's bundled runtime.
-    command: |
-      if [ "{{matrix.QUEUE}}" = "rocm" ]; then
-        unset LLVM_PATH LD_LIBRARY_PATH
-      fi
     env:
       JET_TEST: "{{matrix.JET_TEST}}"
       GPU_TEST: "{{matrix.GPU_TEST}}"
